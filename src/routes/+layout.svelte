@@ -1,17 +1,13 @@
 <script>
 	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
-
 	let { children } = $props();
 </script>
 
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
 <div id="bitcount-prop-single-font">
 	{@render children()}
 </div>
 
 <style>
-	@import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&display=swap');
 	#bitcount-prop-single-font {
 		font-family: 'Bitcount Prop Single', system-ui;
 		font-optical-sizing: auto;
