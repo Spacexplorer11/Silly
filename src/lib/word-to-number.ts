@@ -1,4 +1,4 @@
-export function change_word_to_number(word_number_mixed_case: string): number | null {
+export function change_word_to_number(word_number_mixed_case: string): string | null {
 	let number = 0;
 	let word_numbers_mapped: Array<number> = [];
 	let word_number = word_number_mixed_case.toLowerCase().trimEnd().trimStart();
@@ -67,7 +67,14 @@ export function change_word_to_number(word_number_mixed_case: string): number | 
 	for (let num of numbers_to_add) {
 		number += num;
 	}
-	return number;
+	let number_as_string = number.toString();
+	let string_length = number_as_string.length;
+	if (string_length > 3 && string_length <= 6) {
+		let numbers_before_comma = number_as_string.substring(0, string_length - 3);
+		let numbers_after_comma = number_as_string.substring(string_length - 3);
+		return `${numbers_before_comma},${numbers_after_comma}`;
+	}
+	return number_as_string;
 }
 
 function is_non_multiplier_number(number: number): boolean {
