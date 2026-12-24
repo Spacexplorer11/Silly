@@ -1,5 +1,5 @@
 <script>
-	import { change_word_to_number } from '#lib/word-to-number';
+	import { change_word_to_number } from '#lib/word-to-number.ts';
 
 	let number_word = $state('zero');
 	let number = $derived(change_word_to_number(number_word));
